@@ -177,7 +177,7 @@ google.charts.setOnLoadCallback(drawChart);
 
 function drawChart() {
 
-      var data = google.visulation.arrayToDataTable([
+      var data = google.visulization.arrayToDataTable([
       ['Cost of repairs', 'Lifespan'],
       [0.7, 2],
       [3.3, 4],
@@ -186,6 +186,24 @@ function drawChart() {
       [8.8, 9]
 
 ]);
+
+var options = {
+      title: 'Cost vs Lifespan of Bridge Repairs',
+      hAxis: {title: 'Cost (£ million)'},
+      vAxis: {title: 'Lifespan (years)'},
+      legend: 'none'
+  };
+
+var chart = new google.visualization.ScratterChart(
+      document.getElementById('chart_div')
+);
+
+chart.draw(data, options);
+
+}
+
+    </script>
+      
       
 
   <!-- Mathematical equation using MathML -->
