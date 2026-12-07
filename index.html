@@ -163,6 +163,31 @@
 
  </table>
 
+    <!-- Google Scatter Chart -->
+
+    <div id="chart_div" style='width:100%; height:400px;">
+      </div>
+
+      <script>
+
+      
+google.charts.load('current', {'packages':['corechart']});
+
+google.charts.setOnLoadCallback(drawChart);
+
+function drawChart() {
+
+      var data = google.visulation.arrayToDataTable([
+      ['Cost of repairs', 'Lifespan'],
+      [0.7, 2],
+      [3.3, 4],
+      [2.6, 5],
+      [17.4, 7],
+      [8.8, 9]
+
+]);
+      
+
   <!-- Mathematical equation using MathML -->
 
   <p>Formatting equations using MathML:</p>
