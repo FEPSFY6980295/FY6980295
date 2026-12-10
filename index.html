@@ -180,38 +180,56 @@ Membrane filtration is a physical separation method that uses selectively permea
       </div>
 
       <script>
+<!-- Google Column Chart -->
 
-      
+<div id="chart_div" style="width:100%; height:450px;">
+</div>
+
+<script>
+
 google.charts.load('current', {'packages':['corechart']});
 
 google.charts.setOnLoadCallback(drawChart);
 
 function drawChart() {
 
-      var data = google.visulization.arrayToDataTable([
-      ['Cost of repairs', 'Lifespan'],
-      [0.7, 2],
-      [3.3, 4],
-      [2.6, 5],
-      [17.4, 7],
-      [8.8, 9]
+    var data = google.visualization.arrayToDataTable([
+        ['Treatment method', 'Baseline reduction', 'Maximum reduction'],
+        ['Chlorination', 3, 6],
+        ['Microfiltration', 2, 4],
+        ['Ultrafiltration', 3, 6],
+        ['Nanofiltration', 3, 6],
+        ['Reverse osmosis', 3, 6]
+    ]);
 
-]);
+    var options = {
+        title: 'Effectiveness of Drinking Water Treatment Methods',
+        hAxis: {title: 'Treatment method'},
+        vAxis: {
+            title: 'Bacterial log reduction (LRV)',
+            minValue: 0
+        },
+        colors: ['#003366', '#66B2FF'],
+        legend: {position: 'bottom'},
+        backgroundColor: '#FFFFFF'
+    };
 
-var options = {
-      title: 'Percentage reduction of microorganisms by treatment method',
-      hAxis: {title: 'Treatment method'},
-      vAxis: {title: 'Bacteria reduction (%)'},
-      legend: 'none'
-  };
+    var chart = new google.visualization.ColumnChart(
+        document.getElementById('chart_div')
+    );
 
-var chart = new google.visualization.ScratterChart(
-      document.getElementById('chart_div')
-);
-
-chart.draw(data, options);
-
+    chart.draw(data, options);
 }
+
+</script>
+
+<p>
+Figure 1: Baseline and maximum bacterial log reduction
+values for household drinking water treatment methods.
+Source: WHO (2022), Table 7.8.
+</p>
+      
+
 
     </script>
       
