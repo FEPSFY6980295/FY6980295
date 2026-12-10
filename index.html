@@ -66,6 +66,17 @@ body, p, pre {
   <!-- Conference paper title -->
   <h2 style="font-family:calibri;"><b>Conference Project: How effective are chlorination and membrane filtration in ensuring safe drinking water?</b></h2>
   <hr>
+  
+    <p id="totalWordCount"></p>
+
+<div id="last-updated">Loading last update time...</div>
+
+<button onclick="verifyLastUpdatedTime()"
+style="padding: 8px 16px;">
+    Verify Last Modified Time
+</button>
+
+<hr>
 <!-- Table of Contents-->
 
   <table>
@@ -112,7 +123,9 @@ body, p, pre {
 
   <!-- Analysis and discussion -->
 
-  <h3 id="Analysis-and-discussion">Anaylsis and discussion</h3>
+  <h3 id="Analysis-and-discussion">Analysis and discussion</h3>
+
+<div id="Analysis_InText">
 
   <p> 
    Drinking water contaminants are divided into three categories: physical, chemical, and biological. Sediment and suspended particles are examples of physical impurities that can cause water to become turbid. Chemical contaminants such as heavy metals, pesticides, and nitrates can infiltrate water supplies through industrial waste and agricultural operations. Biological pollutants include bacteria, viruses, and parasites, all of which can cause significant sickness. Water quality control entails keeping track of characteristics like pH, chemical concentrations, and microbial infestation. These measurements help treatment facilities discover potential dangers and decide whether water meets safety regulations.
@@ -258,37 +271,10 @@ Drinking Water Inspectorate – Physical Removal of Contaminants
   <hr>
  
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
 <!-- //////////////////////////////////////////////////////////////////////////////// -->
   <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
     <!-- Last commit time display -->
-<div id="last-updated">Loading last update time...</div>
-<!-- Verify Button -->
-<button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
-    Verify Last Modified Time
-</button>
 <script>
     async function getLastUpdatedTime() {
         const username = 'FEPSFY6980295';
@@ -326,7 +312,7 @@ Drinking Water Inspectorate – Physical Removal of Contaminants
         alert("Last modified time has been successfully verified from GitHub API.");
     }
     // Initial load to display the time on page load
-    window.onload = getLastUpdatedTime;
+    window.addEventListener('load', getLastUpdatedTime);
 </script>
 
 
@@ -334,7 +320,6 @@ Drinking Water Inspectorate – Physical Removal of Contaminants
   <!-- ////////////////////////////// Word count function ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
 <!-- Placeholder for total word count -->
-<p id="totalWordCount"></p>
 <hr>
 <script>
   // Function to calculate and display word count for a specified section
@@ -359,7 +344,7 @@ Drinking Water Inspectorate – Physical Removal of Contaminants
     document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
   }
   // Run the function for specific sections and display total count when the page loads
-  window.onload = displayTotalWordCount;
+  window.addEventListener('load', displayTotalWordCount);
 </script>
 
 
